@@ -1,19 +1,12 @@
-# PC with p-values (PC-p)
+# PC with p-values (PC-p) - MATLAB
+This repo is a clone and small refresh of original at https://github.com/ericstrobl/PCp
 
-This is a MATLAB implementation of the PC with p-values (PC-p) algorithm. The algorithm returns p-values for each edge in the output of PC. The algorithm then estimates and/or controls the false discovery rate (FDR) of PC's output, so you don't have to worry about multiple comparisons.
+The published manuscript related to the original repo is available at https://dl.acm.org/doi/10.1145/3351342
 
-The associated manuscript is currently under submission (arXiv: http://arxiv.org/abs/1607.03975).
+Refresh:
+- Some functions are deprecated in Matlab 2026b.
+- Review by AI tools have identified some potential bugs (minor - edges cases only).
 
-# Installation
-
-Download all of the files and add all subfolders to your MATLAB path.
-
-# Run PC-p
-
-See `pcp_demo.m` for a demo of the main functions.
-
-# Reproduce Experimental Results
-
-Run `run_algorithms.m` to collect algorithm outputs.
-
-Then run `get_results.m` to collect mean FDR, control bias and estimation bias results.
+Purpose:
+- Plan is a port to R for the PC FDR algorithm detailed in the manuscript and implemented in MATLAB in the original repo
+- First stage is review and refresh of necessary of MATLAB code.   
