@@ -108,18 +108,32 @@ while ~isequal(pdag, old_pdag)
             
             for g=1:size(pdag_u{i,j},1), % clamp other edges in orientation rules
                 temp=pdag_u{i,j};
-                pdag2([temp(g,1), temp(g,2)])=2;
-                pdag2([temp(g,2), temp(g,1)])=2;
-                G([temp(g,1), temp(g,2)])=2;
-                G([temp(g,2), temp(g,1)])=2;
+
+                %2026 LIKELY BUG: M([a b])=2 is linear indexing (elements a and b, i.e. cells in column 1),
+                %2026 not cell (a,b). The pairs are edges (the reversed line is a repeat otherwise), so use two subscripts.
+                %2026 pdag2([temp(g,1), temp(g,2)])=2;
+                %2026 pdag2([temp(g,2), temp(g,1)])=2;
+                %2026 G([temp(g,1), temp(g,2)])=2;
+                %2026 G([temp(g,2), temp(g,1)])=2;
+                pdag2(temp(g,1), temp(g,2))=2; %2026
+                pdag2(temp(g,2), temp(g,1))=2; %2026
+                G(temp(g,1), temp(g,2))=2;     %2026
+                G(temp(g,2), temp(g,1))=2;     %2026     
+
 %                 pdag2(temp(g,:))=2;
             end
             for g=1:size(pdag_u{j,i},1),
                 temp=pdag_u{j,i};
-                pdag2([temp(g,1), temp(g,2)])=2;
-                pdag2([temp(g,2), temp(g,1)])=2;  
-                G([temp(g,1), temp(g,2)])=2;
-                G([temp(g,2), temp(g,1)])=2;
+                
+                %2026 LIKELY BUG: same linear-indexing problem as above; use two subscripts.
+                %2026 pdag2([temp(g,1), temp(g,2)])=2;
+                %2026 pdag2([temp(g,2), temp(g,1)])=2;
+                %2026 G([temp(g,1), temp(g,2)])=2;
+                %2026 G([temp(g,2), temp(g,1)])=2;
+                pdag2(temp(g,1), temp(g,2))=2; %2026
+                pdag2(temp(g,2), temp(g,1))=2; %2026
+                G(temp(g,1), temp(g,2))=2;     %2026
+                G(temp(g,2), temp(g,1))=2;     %2026
             end
         end
     end
